@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+data/
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.crt
+*.pfx
+*.log
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/

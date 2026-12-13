@@ -1,0 +1,2 @@
+# General triage
+Identify the attack the rule claims and what would confirm or contradict it. Use only True Positive, False Positive, or Inconclusive. Confirmed attack is True Positive. A disproved attack, including independently verified authorized activity, is False Positive. Missing, conflicting, or failed evidence is Inconclusive; say why. Correlate time, host, identity and observed effects. A matching keyword or a nearby alert alone does not prove an attack or causation. Explain which observation supports each conclusion.

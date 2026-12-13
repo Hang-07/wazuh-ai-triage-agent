@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Triage Agent for Wazuh</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./wazuh-triage.css?v=20261210-5"></head>
+<body>
+  <header class="topbar"><div class="w-logo">wazuh<span>.</span></div><strong>AI Triage Agent</strong></header>
+  <main>
+    <nav aria-label="Agent workspace"><button data-tab="rules" aria-pressed="true">AI Triage Rules</button><button data-tab="jobs">Triage Jobs</button><button data-tab="skills">Skills</button><button data-tab="baselines">Baselines</button></nav>
+    <p id="notice" role="alert"></p>
+    <div id="rules-page">
+    <section class="title"><div><h1>AI Triage Rules</h1><p>Choose which Wazuh detection rules may automatically start the AI Triage Agent.</p></div><button class="primary" id="show-form">+ Add Rule</button></section>
+    <section id="form" class="card hidden"><h2>Enable AI for a Wazuh Rule</h2><div class="grid">
+      <label>Rule ID<input id="rule-id" placeholder="e.g. 100100"></label>
+      <label>Rule name<input id="rule-name" placeholder="e.g. Linux SSH brute-force detected"></label>
+    </div><div class="actions"><button class="primary" id="save">Enable AI triage</button><button class="secondary" id="cancel">Cancel</button></div></section>
+    <section class="card"><div class="card-header"><h2>Enabled Rules</h2></div>
+      <table><thead><tr><th>AI Agent</th><th>Rule ID</th><th>Rule name</th><th>Actions</th></tr></thead><tbody id="rules"><tr><td colspan="4" class="muted">Loading rules…</td></tr></tbody></table>
+    </section>
+    </div>
+    <section id="jobs-page" hidden><div class="title"><h1>Triage Jobs</h1><button id="refresh-jobs" class="secondary">Refresh</button></div>
+    <table><thead><tr><th>Alert</th><th>Rule</th><th>Job status</th><th>AI disposition</th><th></th></tr></thead><tbody id="jobs-body"></tbody></table>
+    <article class="card" id="result" hidden></article></section>
+    <section id="knowledge-page" hidden><div class="title"><h1 id="knowledge-title"></h1><button class="primary" id="new-document">+ Add file</button></div>
+    <form class="card" id="document-form" hidden><div class="file-field"><span id="file-label">Skill file (.md)</span><div class="file-picker"><label class="secondary file-button" for="doc-file">Choose file</label><span id="file-name">No file selected</span><input type="file" id="doc-file" accept=".md"></div></div>
+    <label>Name<input id="doc-name" maxlength="100" required></label><label>Description<input id="doc-description" maxlength="400"></label>
+    <button class="primary">Save</button><button class="secondary" type="button" id="cancel-document">Cancel</button></form>
+    <table><thead><tr><th>Name</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead><tbody id="documents"></tbody></table></section>
+  </main><script src="./wazuh-triage.js?v=20261210-5"></script>
+</body></html>
+

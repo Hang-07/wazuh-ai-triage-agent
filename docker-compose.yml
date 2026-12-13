@@ -1,0 +1,21 @@
+services:
+  triage-agent:
+    build: 
+      context: .
+      network: host
+    container_name: wazuh-ai-triage-agent
+    env_file: .env
+    network_mode: host
+    volumes:
+      - ./data:/app/data
+      - ./knowledge_base:/app/knowledge_base:ro
+      - /etc/wazuh-indexer/certs/root-ca.pem:/app/certs/root-ca.pem:ro
+    restart: unless-stopped
+    cpus: 1.0
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
